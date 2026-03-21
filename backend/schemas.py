@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import Optional
+from datetime import datetime
 
 class User(BaseModel):
     username: str
@@ -16,6 +17,17 @@ class Token(BaseModel):
     token_type: str
 
 class TokenData(BaseModel):
+    id: Optional[int] = None
     username: Optional[str] = None
     email: Optional[str] = None
     is_superuser: Optional[bool] = None
+
+class Application(BaseModel):
+    user_id: int
+    fio: str
+    company: str
+    address: str
+    email: str
+    phone: str
+    status: Optional[str] = "under consideration"
+    created_at: Optional[datetime] = None

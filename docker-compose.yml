@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "9999:9999"
+    volumes:
+      - sqlite_data:/app/SQLite.db
+      - ./backend:/app
+    environment:
+      - HOST=0.0.0.0
+      - PORT=9999
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_BASE_URL=http://backend:9999/api
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
+
+networks:
+  app-network:
+    driver: bridge

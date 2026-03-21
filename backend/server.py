@@ -10,7 +10,7 @@ origins = [
     "http://localhost:8080",
 ]
 
-app = FastAPI(docs_url="/api/docs", openapi_url="/api")
+app = FastAPI(docs_url="/api/docs", openapi_url="/api", debug=True)
 
 app.add_middleware(
     CORSMiddleware,
