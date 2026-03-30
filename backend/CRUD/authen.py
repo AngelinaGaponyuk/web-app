@@ -2,10 +2,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from service.jwttoken import create_access_token
 from service.oauth import get_current_user
-from service.hashing import Hash
+
 from database import conn
 from schemas import User, Application, TokenData
 from models import Users, Applications
+from service.hashing import get_password_hash
 
 auth = APIRouter()
 
@@ -40,7 +41,7 @@ def create_user(req:User):
 	    username = req.username,
         email = req.email,
         is_superuser = req.is_superuser,
-	    password = Hash.bcrypt(req.password)
+	    password = get_password_hash(req.password)
     ))
     return rows_to_dict(conn.execute(Users.select()).fetchall())
 
