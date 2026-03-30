@@ -6,7 +6,7 @@ from service.oauth import get_current_user
 from database import conn
 from schemas import User, Application, TokenData
 from models import Users, Applications
-from service.hashing import get_password_hash
+from service.hashing import get_password_hash, verify_password
 
 auth = APIRouter()
 
@@ -50,7 +50,7 @@ def login(req:OAuth2PasswordRequestForm = Depends()):
     user = conn.execute(Users.select().where(Users.c.username == req.username)).fetchone();
     if not user:
         return {"error":f"No user found with this {req.username} username"}
-    if not Hash.verify(user[-1],req.password):
+    if not  verify_password(user[-1],req.password):
         return {"error":"Wrong Username or password"}
     access_token = create_access_token(data={"id": user[0], "username": user[1], "email": user[2], "is_superuser": user[3]})
     return {"access_token": access_token,"token_type": "bearer","id": user[0]}
